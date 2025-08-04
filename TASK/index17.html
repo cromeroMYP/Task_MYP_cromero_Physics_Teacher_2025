@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 3.1 - Artificial Intelligence and Energy</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+        .question {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        .answer-space {
+            min-height: 200px;
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-top: 20px;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="question">
+        <p>3.1 Enter the following sentence into the AI Chat, simulating that it is the AI system that is responding.</p>
+        <p>"Hello, my name is Chat AI Energy Tracker and I can help you with various tasks related to the electricity unit of the MYP program"</p>
+        
+        <p>a) Indicate how many words are in the response provided by the AI system and also the energy consumed (kWh) by the AI system to generate this response. (1 mark)</p>
+    </div>
+    
+    <div class="answer-space">
+        <h3>Your Answer:</h3>
+        <textarea id="respuesta" style="width: 100%; min-height: 150px; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-family: Arial, sans-serif;" placeholder="Type your answer here..."></textarea>
+        <div style="text-align: center; margin-top: 15px;">
+            <button id="btnGuardar" style="padding: 8px 25px; background-color: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px;">
+                Save Answer
+            </button>
+            <p id="mensaje" style="color: #4CAF50; margin-top: 10px; display: none;">Answer saved successfully!</p>
+        </div>
+    </div>
+
+    <script>
+        // Load saved answer when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            const respuestaGuardada = localStorage.getItem('respuestaActividad3_1');
+            if (respuestaGuardada) {
+                document.getElementById('respuesta').value = respuestaGuardada;
+            }
+        });
+
+        // Save answer
+        document.getElementById('btnGuardar').addEventListener('click', function() {
+            const respuesta = document.getElementById('respuesta').value;
+            localStorage.setItem('respuestaActividad3_1', respuesta);
+            
+            // Show confirmation message
+            const mensaje = document.getElementById('mensaje');
+            mensaje.style.display = 'block';
+            setTimeout(() => {
+                mensaje.style.display = 'none';
+            }, 3000);
+        });
+    </script>
+    
+    <div style="display: flex; justify-content: space-between; margin-top: 40px;">
+        <a href="index16.html" style="text-decoration: none;">
+            <button style="padding: 10px 25px; background-color: #f44336; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px;">
+                Back
+            </button>
+        </a>
+        <a href="index18.html" style="text-decoration: none;">
+            <button style="padding: 10px 25px; background-color: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px;">
+                Next
+            </button>
+        </a>
+    </div>
+</body>
+</html>

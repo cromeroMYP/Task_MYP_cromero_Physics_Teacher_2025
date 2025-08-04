@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatGPT Image Display</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 30px;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .content {
+            text-align: left;
+            margin: 20px 0;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .source {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 20px;
+            font-style: italic;
+        }
+        
+        a {
+            color: #1a73e8;
+            text-decoration: none;
+        }
+        
+        .question-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .question-header h1 {
+            font-size: 2.2em;
+            color: #1a237e;
+            margin: 0;
+        }
+        
+        .marks {
+            color: #d32f2f;
+            font-weight: bold;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        img {
+            max-width: 80%;
+            height: auto;
+            border-radius: 8px;
+            max-height: 60vh;
+            margin: 0 auto;
+            display: block;
+        }
+        .error {
+            color: #e74c3c;
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #e74c3c;
+            border-radius: 5px;
+            background-color: #fdecea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="question-header">
+            <h1></h1>
+        </div>
+        <h2>Question N°3 (7 Marks)</h2>
+        <div class="content">
+            <p>Using OpenAI's ChatGPT-4 model to generate a 100-word email alone consumes more water than an Evian bottle (519 millilitres), according to a recent study by The Washington Post (WaPo) and the University of California. And prompting is also a massive drain on the national grid. According to WaPo, as a consequence the electricity used to generate that 100-word email is equal to powering 14 LED light bulbs for an hour (0.14 kilowatt-hours (kWh)).</p>
+            <p class="source">Source: <a href="https://www.washingtonpost.com/technology/2024/09/18/energy-ai-use-electricity-water-data-centers/" target="_blank">The Washington Post</a></p>
+        </div>
+        <div id="image-container">
+            <!-- The image will be inserted here by JavaScript -->
+        </div>
+        <div style="margin-top: 30px; display: flex; justify-content: space-between;">
+            <a href="index14.html" style="padding: 10px 20px; background-color: #1a73e8; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">Back</a>
+            <a href="index16.html" style="padding: 10px 20px; background-color: #1a73e8; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">Next</a>
+        </div>
+    </div>
+
+    <script>
+        // Check if the image exists
+        const img = new Image();
+        img.onload = function() {
+            // If image loads successfully, display it
+            document.getElementById('image-container').innerHTML = '';
+            const imgElement = document.createElement('img');
+            imgElement.src = 'ChatGPT.jpg';
+            imgElement.alt = 'ChatGPT Image';
+            document.getElementById('image-container').appendChild(imgElement);
+        };
+        img.onerror = function() {
+            // If image fails to load, show an error message
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'error';
+            errorDiv.textContent = 'Error: ChatGPT.jpg not found. Please make sure the image is in the same directory as this HTML file and named exactly "ChatGPT.jpg".';
+            document.getElementById('image-container').appendChild(errorDiv);
+        };
+        
+        // Start loading the image
+        img.src = 'ChatGPT.jpg';
+    </script>
+</body>
+</html>

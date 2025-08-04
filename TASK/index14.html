@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #1a5276;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .question {
+            background-color: #f8f9fa;
+            border-left: 5px solid #3498db;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 0 4px 4px 0;
+        }
+        .response-area {
+            margin-top: 20px;
+        }
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        .submit-btn {
+            background-color: #2e86c1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        .submit-btn:hover {
+            background-color: #1a5276;
+        }
+        .message {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            border-radius: 20px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        .message.success {
+            background-color: rgba(46, 204, 113, 0.9);
+            color: white;
+        }
+        .message.error {
+            background-color: rgba(231, 76, 60, 0.9);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1></h1>
+    
+    <div class="question">
+        <p>c) Discuss the following hypothesis proposed by NASA scientists about "the low and almost non-existent probability of impact" of this comet with our planet.( 2 marks)</p>
+    </div>
+    
+    <div class="response-area">
+        <h3>Your Response:</h3>
+        <form id="responseForm">
+            <textarea id="response" placeholder="Type your response here..." required></textarea>
+            <button type="submit" class="submit-btn">Save</button>
+        </form>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; margin-top: 30px; padding: 20px 0;">
+        <a href="index13.html" style="text-decoration: none;">
+            <button class="submit-btn" style="background-color: #7f8c8d;">Back</button>
+        </a>
+        <a href="index15.html" style="text-decoration: none;">
+            <button class="submit-btn">Next</button>
+        </a>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'cometHypothesisResponse';
+        const responseForm = document.getElementById('responseForm');
+        const responseTextarea = document.getElementById('response');
+        
+        // Load saved response when the page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedResponse = localStorage.getItem(STORAGE_KEY);
+            if (savedResponse) {
+                responseTextarea.value = savedResponse;
+            }
+        });
+        
+        // Save response when form is submitted
+        responseForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const response = responseTextarea.value.trim();
+            
+            if (response) {
+                localStorage.setItem(STORAGE_KEY, response);
+                showMessage('Response saved successfully!', 'success');
+            } else {
+                showMessage('Please enter your response before saving.', 'error');
+            }
+        });
+        
+        // Show message to user
+        function showMessage(message, type) {
+            // Remove any existing messages
+            const existingMessage = document.querySelector('.message');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+            
+            // Create and show new message
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            messageDiv.textContent = message;
+            
+            // Style the message
+            messageDiv.style.position = 'fixed';
+            messageDiv.style.bottom = '100px';
+            messageDiv.style.left = '50%';
+            messageDiv.style.transform = 'translateX(-50%)';
+            messageDiv.style.padding = '10px 20px';
+            messageDiv.style.borderRadius = '20px';
+            messageDiv.style.zIndex = '1000';
+            messageDiv.style.transition = 'all 0.3s ease';
+            
+            // Set colors based on message type
+            if (type === 'success') {
+                messageDiv.style.backgroundColor = 'rgba(46, 204, 113, 0.9)';
+                messageDiv.style.color = 'white';
+            } else {
+                messageDiv.style.backgroundColor = 'rgba(231, 76, 60, 0.9)';
+                messageDiv.style.color = 'white';
+            }
+            
+            document.body.appendChild(messageDiv);
+            
+            // Auto-remove message after 3 seconds
+            setTimeout(() => {
+                messageDiv.style.opacity = '0';
+                setTimeout(() => messageDiv.remove(), 500);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

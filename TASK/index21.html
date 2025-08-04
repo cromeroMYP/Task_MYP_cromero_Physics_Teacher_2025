@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabla Interactiva</title>
+    <link rel="stylesheet" href="styles21.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Interactive Table</h1>
+        <div class="evaluation-message">
+            d)	Evaluate the consequences of this type of technology from the perspective of energy consumption and the environmental impacts on our planet. (2 marks)
+        </div>
+        <div id="message" class="message"></div>
+        <table id="dataTable">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>Energy consumption </th>
+                    <th>Environmental Impact </th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <tr>
+                    <td>Strengthes </td>
+                    <td contenteditable="true"></td>
+                    <td contenteditable="true"></td>
+                </tr>
+                <tr>
+                    <td>Weaknesses </td>
+                    <td contenteditable="true"></td>
+                    <td contenteditable="true"></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="button-container">
+            <button id="addRow" class="btn">Agregar Fila</button>
+            <button id="saveData" class="btn save-btn">Save</button>
+        </div>
+    </div>
+    <div class="button-container" style="margin-top: 20px;">
+        <a href="index20.html" style="text-decoration: none;">
+            <button class="btn" style="background-color: #4CAF50; color: white; border: none; border-radius: 4px; padding: 10px 20px; cursor: pointer;">Back</button>
+        </a>
+    </div>
+    <script src="script21.js"></script>
+</body>
+</html>

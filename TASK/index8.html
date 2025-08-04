@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energía</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+        .content {
+            max-width: 800px;
+            width: 90%;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .text-container {
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-left: 4px solid #007bff;
+            border-radius: 4px;
+        }
+        .image-container {
+            max-width: 100%;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .image-container img {
+            max-width: 100%;
+            max-height: 90vh;
+            display: block;
+            margin: 0 auto;
+        }
+        .problem-container {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+        .problem-container p {
+            margin: 10px 0;
+            color: #333;
+        }
+        .solution {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f0f7ff;
+            border-radius: 6px;
+            border-left: 4px solid #0056b3;
+        }
+        .solution h3 {
+            margin-top: 0;
+            color: #0056b3;
+        }
+        .formula {
+            font-family: 'Courier New', monospace;
+            background-color: #f8f9fa;
+            padding: 8px 12px;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 5px 0;
+        }
+        .answer {
+            font-weight: bold;
+            color: #28a745;
+            font-size: 1.1em;
+            margin-top: 15px !important;
+        }
+        .answer-section {
+            margin-top: 20px;
+        }
+        .answer-section label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+        .answer-section textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: Arial, sans-serif;
+            font-size: 1em;
+            resize: vertical;
+            min-height: 100px;
+        }
+        .answer-section textarea:focus {
+            outline: none;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .nav-button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-button:hover {
+            background-color: #0056b3;
+        }
+        
+        .back-button {
+            background-color: #6c757d;
+        }
+        
+        .back-button:hover {
+            background-color: #5a6268;
+        }
+        
+        .answer-section textarea:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+        }
+        
+        .save-button {
+            display: block;
+            margin-top: 10px;
+            padding: 8px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        .save-button:hover {
+            background-color: #218838;
+        }
+        
+        .save-notification {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-radius: 4px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <div class="text-container">
+            1.4 The introductory video shows that the robot is capable of performing various tasks in a common human environment, one of which is lifting an object.
+        </div>
+        <div class="image-container">
+            <img src="energia.jpg" alt="Imagen de Energía">
+        </div>
+        <div class="problem-container">
+            <p>If the object being lifted weighs 10 kg and is lifted to a height of 0.20 m above the table,
+                Neglecting energy dissipation factors,
+                Calculate the energy required by this robot to lift the box. (2 mark)
+                </p>
+            <div class="answer-section">
+                <label for="answer">Answer:</label>
+                <textarea id="answer" name="answer" rows="4" placeholder="Enter your answer here..."></textarea>
+                <button id="saveAnswerBtn" class="save-button">Save</button>
+                <div id="saveNotification" class="save-notification">Answer saved successfully!</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="navigation-buttons">
+        <a href="index7.html" class="nav-button back-button">Back</a>
+        <a href="index8.1.html" class="nav-button">Next</a>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const answerTextarea = document.getElementById('answer');
+            const saveButton = document.getElementById('saveAnswerBtn');
+            const saveNotification = document.getElementById('saveNotification');
+            
+            // Load saved answer if it exists
+            const savedAnswer = localStorage.getItem('savedAnswer8');
+            if (savedAnswer) {
+                answerTextarea.value = savedAnswer;
+            }
+            
+            // Save answer when button is clicked
+            saveButton.addEventListener('click', function() {
+                const answer = answerTextarea.value.trim();
+                if (answer) {
+                    localStorage.setItem('savedAnswer8', answer);
+                    
+                    // Show save notification
+                    saveNotification.style.display = 'block';
+                    
+                    // Hide notification after 3 seconds
+                    setTimeout(function() {
+                        saveNotification.style.opacity = '0';
+                        saveNotification.style.transition = 'opacity 1s';
+                        
+                        setTimeout(function() {
+                            saveNotification.style.display = 'none';
+                            saveNotification.style.opacity = '1';
+                        }, 1000);
+                    }, 2000);
+                }
+            });
+            
+            // Also save when user presses Ctrl+S or Cmd+S
+            document.addEventListener('keydown', function(e) {
+                if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                    e.preventDefault();
+                    saveButton.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

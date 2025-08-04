@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velocity vs Time Graph</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Velocity vs Time Graph</h1>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="card-title mb-0">Enter Data</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-3">
+                            <div class="col">
+                                <label for="time" class="form-label">Time (s)</label>
+                                <input type="number" step="0.1" class="form-control" id="time" placeholder="e.g., 1.0">
+                            </div>
+                            <div class="col">
+                                <label for="velocity" class="form-label">Velocity (m/s)</label>
+                                <input type="number" step="0.1" class="form-control" id="velocity" placeholder="e.g., 5.5">
+                            </div>
+                        </div>
+                        <button id="addPoint" class="btn btn-primary w-100">Add Data Point</button>
+                        <button id="clearAll" class="btn btn-outline-danger w-100 mt-2">Clear All Data</button>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="card-title mb-0">Data Table</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Time (s)</th>
+                                        <th>Velocity (m/s)</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dataTable">
+                                    <!-- Data points will be added here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="card-title mb-0">Interactive Graph</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="velocityChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Saved Chart Section -->
+        <div class="card mt-4" id="savedChartContainer" style="display: none;">
+            <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">Saved Chart</h5>
+                <button id="deleteChart" class="btn btn-sm btn-danger">
+                    <i class="bi bi-trash"></i> Delete Image
+                </button>
+            </div>
+            <div class="card-body text-center">
+                <img id="savedChart" src="" alt="Saved Chart" class="img-fluid">
+            </div>
+        </div>
+        
+        <!-- Navigation Buttons -->
+        <div class="d-flex justify-content-end gap-3 mt-4 mb-4">
+            <a href="index4.html" class="btn btn-secondary">
+                <i class="bi bi-arrow-left me-1"></i> Back
+            </a>
+            <button id="saveChart" class="btn btn-success">
+                <i class="bi bi-save me-1"></i> Save Chart
+            </button>
+            <a href="index6.html" class="btn btn-primary">
+                Continue <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const chartCanvas = document.getElementById('velocityChart');
+            const savedChartContainer = document.getElementById('savedChartContainer');
+            const savedChartImg = document.getElementById('savedChart');
+            const deleteButton = document.getElementById('deleteChart');
+            
+            // Save chart button click handler
+            document.getElementById('saveChart').addEventListener('click', function() {
+                // Convert the chart to a data URL
+                const chartDataUrl = chartCanvas.toDataURL('image/png');
+                
+                // Set the image source and show the container
+                savedChartImg.src = chartDataUrl;
+                savedChartContainer.style.display = 'block';
+                
+                // Scroll to the saved chart
+                savedChartContainer.scrollIntoView({ behavior: 'smooth' });
+                
+                // Save to localStorage for persistence
+                localStorage.setItem('savedVelocityChart', chartDataUrl);
+            });
+            
+            // Delete chart button click handler
+            deleteButton.addEventListener('click', function() {
+                // Clear the image and hide the container
+                savedChartImg.src = '';
+                savedChartContainer.style.display = 'none';
+                
+                // Remove from localStorage
+                localStorage.removeItem('savedVelocityChart');
+            });
+            
+            // Check for saved chart on page load
+            const savedChart = localStorage.getItem('savedVelocityChart');
+            if (savedChart) {
+                savedChartImg.src = savedChart;
+                savedChartContainer.style.display = 'block';
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

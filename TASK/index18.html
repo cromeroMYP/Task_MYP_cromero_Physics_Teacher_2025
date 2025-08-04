@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .exercise {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        .question {
+            font-weight: bold;
+            margin: 20px 0 10px 0;
+        }
+        .response-section {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .response-section h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        .button-container {
+            margin-top: 15px;
+            text-align: right;
+        }
+        .save-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .save-btn:hover {
+            background-color: #45a049;
+        }
+        .save-message {
+            color: #4CAF50;
+            margin-top: 10px;
+            display: none;
+        }
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1></h1>
+        
+        <div class="exercise">
+            <p>3.2 Assuming the LED bulbs are all identical and connected in series to a 120V voltage source that operates for one hour</p>
+            
+            <p class="question">a) Determine how many LED bulbs could have been lit in one hour with the energy consumed by the artificial intelligence system when providing the answer. (1 mark)</p>
+        </div>
+        
+        <div class="response-section">
+            <h2>Answer:</h2>
+            <textarea id="answerText" placeholder="Write your answer here..."></textarea>
+            <div class="button-container">
+                <button class="save-btn" onclick="saveAnswer()">Save</button>
+                <div id="saveMessage" class="save-message">Answer saved successfully!</div>
+            </div>
+        </div>
+        
+        <div class="navigation-buttons" style="margin-top: 30px; display: flex; justify-content: space-between;">
+            <a href="index17.html" class="nav-btn" style="background-color: #6c757d; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; font-weight: bold;">Back</a>
+            <a href="index19.html" class="nav-btn" style="background-color: #2c3e50; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; font-weight: bold;">Next</a>
+        </div>
+        
+        <script>
+            function saveAnswer() {
+                const answerText = document.getElementById('answerText').value;
+                localStorage.setItem('savedAnswer', answerText);
+                
+                // Show success message
+                const saveMessage = document.getElementById('saveMessage');
+                saveMessage.style.display = 'block';
+                
+                // Hide message after 3 seconds
+                setTimeout(() => {
+                    saveMessage.style.display = 'none';
+                }, 3000);
+            }
+            
+            // Load saved answer when page loads
+            window.onload = function() {
+                const savedAnswer = localStorage.getItem('savedAnswer');
+                if (savedAnswer) {
+                    document.getElementById('answerText').value = savedAnswer;
+                }
+            };
+        </script>
+    </div>
+</body>
+</html>

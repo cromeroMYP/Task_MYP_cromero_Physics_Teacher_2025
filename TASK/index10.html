@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selección Múltiple</title>
+    <link rel="stylesheet" href="styles10.css">
+    <style>
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            gap: 20px;
+        }
+
+        .nav-button {
+            position: relative;
+            padding: 14px 35px;
+            background: linear-gradient(45deg, #2196F3, #21CBF3);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 10px 20px rgba(33, 150, 243, 0.2);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #2196F3, #00BCD4);
+            z-index: -1;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            opacity: 0;
+            transform: scale(0.9);
+            border-radius: 50px;
+        }
+
+        .nav-button:hover::before {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .nav-button.back-button {
+            background: linear-gradient(45deg, #6c757d, #9e9e9e);
+            box-shadow: 0 10px 20px rgba(108, 117, 125, 0.2);
+        }
+
+        .nav-button.back-button::before {
+            background: linear-gradient(45deg, #5a6268, #757575);
+        }
+
+        .nav-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(33, 150, 243, 0.3);
+        }
+
+        .nav-button.back-button:hover {
+            box-shadow: 0 15px 30px rgba(108, 117, 125, 0.3);
+        }
+
+        .nav-button:active {
+            transform: translateY(1px);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.2);
+        }
+
+        .nav-button.back-button:active {
+            box-shadow: 0 5px 15px rgba(108, 117, 125, 0.2);
+        }
+
+        /* Add arrow icons */
+        .nav-button::after {
+            content: '→';
+            margin-left: 8px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .back-button::after {
+            content: '←';
+            margin-left: 0;
+            margin-right: 8px;
+        }
+
+        .nav-button:hover::after {
+            transform: translateX(3px);
+        }
+
+        .back-button:hover::after {
+            transform: translateX(-3px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <p>2.1 Select the correct alternative that correctly describes 1 AU (1 mark)</p>
+        
+        <form id="quizForm">
+            <div class="question">
+                <input type="radio" id="optionA" name="answer" value="A">
+                <label for="optionA">A) 1 AU is the distance between a comet and the sun</label>
+            </div>
+            
+            <div class="question">
+                <input type="radio" id="optionB" name="answer" value="B">
+                <label for="optionB">B) 1 AU is the distance light travels in 1 second </label>
+            </div>
+            
+            <div class="question">
+                <input type="radio" id="optionC" name="answer" value="C">
+                <label for="optionC">C) 1 AU is the distance between the sun and Earth</label>
+            </div>
+            
+            <div class="question">
+                <input type="radio" id="optionD" name="answer" value="D">
+                <label for="optionD">D) 1 AU is the distance between the moon and planet Earth</label>
+            </div>
+            
+            <button type="button" id="saveBtn" class="save-btn">Save</button>
+        </form>
+        
+            <div id="message" class="message"></div>
+        
+        <div class="navigation-buttons">
+            <a href="index9.html" class="nav-button back-button">Back</a>
+            <a href="index11.html" class="nav-button">Next</a>
+        </div>
+    </div>
+    
+    <script src="script10.js"></script>
+</body>
+</html>

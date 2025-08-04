@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comet Explorer</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #0a0a1a;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .comet {
+            width: 60px;
+            height: 60px;
+            position: relative;
+            z-index: 2;
+            background: radial-gradient(
+                circle at 30% 30%,
+                #ffffff 0%,
+                #a5d8ff 20%,
+                #4dabf7 50%,
+                #1971c2 100%
+            );
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 
+                0 0 40px 10px rgba(100, 181, 246, 0.6),
+                0 0 20px 5px rgba(255, 255, 255, 0.8);
+            z-index: 2;
+            animation: pulse 3s infinite ease-in-out;
+        }
+
+        .comet::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(
+                circle, 
+                rgba(100, 181, 246, 0.2) 0%, 
+                rgba(100, 181, 246, 0.1) 30%,
+                rgba(100, 181, 246, 0.05) 50%,
+                rgba(100, 181, 246, 0) 70%
+            );
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(5px);
+        }
+
+
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            filter: blur(1px);
+            animation: float-particles 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.9; }
+        }
+
+        @keyframes float-particles {
+            0% { transform: translate(0, 0) scale(1); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 0.8; }
+            100% { transform: translate(-20px, random(40) - 20px) scale(0.2); opacity: 0; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .checkbox-container {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .checkbox-container.checked {
+            background: rgba(33, 150, 243, 0.3);
+            box-shadow: 0 0 20px #2196f3;
+        }
+
+        .checkbox-container input[type="checkbox"] {
+            display: none;
+        }
+
+        .checkmark {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            height: 20px;
+            width: 20px;
+            background-color: transparent;
+            border: 2px solid #2196f3;
+            border-radius: 50%;
+        }
+
+        .checkbox-container.checked .checkmark {
+            background-color: #2196f3;
+        }
+
+        .checkbox-container.checked .checkmark:after {
+            content: "";
+            position: absolute;
+            left: 5px;
+            top: 1px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .save-button {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 30px;
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .save-button.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .save-button:hover {
+            background-color: #1976D2;
+            transform: translateX(-50%) translateY(-2px);
+            box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
+        }
+
+        .save-button:active {
+            transform: translateX(-50%) translateY(1px);
+        }
+
+        .developer-credit {
+            position: fixed;
+            bottom: 10px;
+            right: 20px;
+            color: white;
+            font-size: 12px;
+            font-family: Arial, sans-serif;
+            opacity: 0.7;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div style="position: absolute; top: 20px; left: 20px; color: white; font-size: 20px; font-weight: bold; z-index: 1000;">
+        2.2 Select two features that comets have (1 mark)
+    </div>
+    <div class="container">
+        <div class="comet"></div>
+        <button class="save-button" id="saveButton">Save Selection</button>
+        
+        <div class="checkbox-container" style="top: 20%; left: 50%; transform: translateX(-50%);">
+            <input type="checkbox" id="rocky">
+            <label for="rocky" class="checkmark"></label>
+            <div>Rocky bodies</div>
+        </div>
+        
+        <div class="checkbox-container" style="bottom: 20%; left: 50%; transform: translateX(-50%);">
+            <input type="checkbox" id="water">
+            <label for="water" class="checkmark"></label>
+            <div>Water ice</div>
+        </div>
+        
+        <div class="checkbox-container" style="top: 50%; right: 10%; transform: translateY(-50%);">
+            <input type="checkbox" id="ice">
+            <label for="ice" class="checkmark"></label>
+            <div>Ice sublimation</div>
+        </div>
+        
+        <div class="checkbox-container" style="top: 50%; left: 10%; transform: translateY(-50%);">
+            <input type="checkbox" id="orbit">
+            <label for="orbit" class="checkmark"></label>
+            <div>Very large orbit</div>
+        </div>
+    </div>
+
+    <script>
+        // Checkbox functionality
+        const checkboxes = document.querySelectorAll('.checkbox-container input[type="checkbox"]');
+        const saveButton = document.getElementById('saveButton');
+        const STORAGE_KEY = 'cometFeaturesSelection';
+        let isAnyChecked = false;
+
+        // Load saved selections when the page loads
+        function loadSelections() {
+            const savedSelections = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+            checkboxes.forEach(checkbox => {
+                if (savedSelections[checkbox.id]) {
+                    checkbox.checked = true;
+                    const container = checkbox.closest('.checkbox-container');
+                    container.classList.add('checked');
+                }
+            });
+            updateSaveButton();
+        }
+
+        // Update save button visibility
+        function updateSaveButton() {
+            isAnyChecked = Array.from(checkboxes).some(checkbox => checkbox.checked);
+            saveButton.style.visibility = isAnyChecked ? 'visible' : 'hidden';
+            saveButton.style.opacity = isAnyChecked ? '1' : '0';
+        }
+
+        // Save selections to localStorage
+        function saveSelections() {
+            const selections = {};
+            checkboxes.forEach(checkbox => {
+                selections[checkbox.id] = checkbox.checked;
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(selections));
+            
+            // Show save confirmation
+            const message = document.createElement('div');
+            message.textContent = 'Selection saved!';
+            message.style.position = 'fixed';
+            message.style.bottom = '70px';
+            message.style.left = '50%';
+            message.style.transform = 'translateX(-50%)';
+            message.style.backgroundColor = 'rgba(0, 0, 0, 0.7)';
+            message.style.color = 'white';
+            message.style.padding = '10px 20px';
+            message.style.borderRadius = '20px';
+            message.style.zIndex = '1000';
+            message.style.transition = 'opacity 0.5s';
+            document.body.appendChild(message);
+            
+            // Remove message after 2 seconds
+            setTimeout(() => {
+                message.style.opacity = '0';
+                setTimeout(() => message.remove(), 500);
+            }, 2000);
+        }
+
+        // Add click event to checkboxes
+        document.querySelectorAll('.checkbox-container').forEach(container => {
+            const checkbox = container.querySelector('input[type="checkbox"]');
+            
+            container.addEventListener('click', () => {
+                checkbox.checked = !checkbox.checked;
+                if (checkbox.checked) {
+                    container.classList.add('checked');
+                } else {
+                    container.classList.remove('checked');
+                }
+                updateSaveButton();
+            });
+        });
+
+        // Save button click handler
+        saveButton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            saveSelections();
+        });
+
+        // Load saved selections when the page loads
+        document.addEventListener('DOMContentLoaded', loadSelections);
+
+        // Also save when clicking outside checkboxes (in case of keyboard navigation)
+        document.addEventListener('change', (e) => {
+            if (e.target.matches('input[type="checkbox"]')) {
+                updateSaveButton();
+            }
+        });
+    </script>
+    <div class="developer-credit">
+        Developed by Cristian Romero R.
+    </div>
+    
+    <!-- Navigation Buttons -->
+    <div style="position: fixed; bottom: 20px; width: 100%; display: flex; justify-content: space-between; padding: 0 20px; box-sizing: border-box;">
+        <a href="index10.html" style="background-color: #4CAF50; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold;">Back</a>
+        <a href="index12.html" style="background-color: #4CAF50; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold;">Next</a>
+    </div>
+</body>
+</html>
